@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كله تمام - احكي القصة بنفسك</title>
+<meta name="description" content="قصة تفاعلية: انت اللي بتختار كريم وسلمى هيعملوا إيه. اختار طريقك واوصل لنهاية.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#14161f;color:#f3efe6;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:560px;padding:18px}
+h1{font-size:22px;margin:6px 0 2px;color:#f5c26b}.sub{opacity:.7;font-size:13px;margin-bottom:14px}
+.card{background:#1f2331;border-radius:16px;padding:18px;box-shadow:0 6px 24px #0006}
+.scene{font-size:46px;text-align:center;margin-bottom:6px}
+.who{color:#f5c26b;font-weight:bold;font-size:13px}
+.txt{font-size:18px;line-height:1.9;margin:8px 0 14px;white-space:pre-line}
+button{display:block;width:100%;margin:8px 0;padding:14px;border:0;border-radius:12px;background:#2d3350;color:#fff;font-size:16px;cursor:pointer;text-align:right;font-family:inherit}
+button:hover{background:#3b4370}button.main{background:#f5c26b;color:#1a1a1a;text-align:center;font-weight:bold}
+.bar{height:5px;background:#2d3350;border-radius:5px;margin-bottom:12px}.bar i{display:block;height:100%;background:#f5c26b;border-radius:5px;transition:.3s}
+.end{text-align:center}.badge{display:inline-block;background:#f5c26b;color:#111;border-radius:20px;padding:4px 14px;font-weight:bold;margin:6px 0}
+.foot{opacity:.5;font-size:12px;text-align:center;margin-top:16px}.trail{font-size:12px;opacity:.6}
+</style></head><body><div class="app">
+<h1>كله تمام: احكي القصة بنفسك</h1><div class="sub">كريم لابس البدلة كل يوم ومخبي إنه اتسرح. انت اللي هتقرر الباقي.</div>
+<div class="bar"><i id="p"></i></div><div class="card" id="c"></div>
+<div class="foot">قصة تفاعلية مجانية · 6 نهايات مختلفة · شارك القصة مع صحابك</div></div>
+<script>
+const S={
+start:{e:"👔",w:"الراوي",t:"الساعة 7 الصبح. كريم واقف قدام المراية بيظبط الكرافتة. بقاله 3 شهور من غير شغل، بس كل يوم بيلبس البدلة وينزل كأن مفيش حاجة.\nسلمى بتبص عليه من ورا باب أوضتها.",o:[["يفضل مكمل وينزل زي كل يوم","street"],["يقعد على الكنبة ويسيب البدلة","sofa"]]},
+street:{e:"🌳",w:"الراوي",t:"كريم نزل وقعد في الجنينة العامة ساعتين. عدّى عليه راجل كبير وسأله: \"مش المفروض تكون في شغلك؟\"",o:[["يكدب ويقول إجازة","lie"],["يقول الحقيقة لأول مرة","truth"]]},
+sofa:{e:"🛋️",w:"سلمى",t:"سلمى جت وقعدت جنبه من غير ما تتكلم. حطت إيدها الصغيرة على إيده وقالت: \"بابا، أنا عارفة.\"",o:[["يحضنها ويسكت","hug"],["يسألها عرفتي منين","ask"]]},
+lie:{e:"😶",w:"الراوي",t:"الكدبة طلعت سهلة. بس لما رجع البيت لقى الغدا متحضّر على السفرة، وتلات أطباق بس. مراته ما سألتوش ولا سؤال.\nكلهم عارفين، وكلهم ساكتين عشانه.",o:[["ياكل ويسكت زي كل يوم","silent"],["يقف ويقولهم كل حاجة","confess"]]},
+truth:{e:"🤝",w:"الراجل الكبير",t:"الراجل ابتسم: \"أنا كمان اتسرحت من 10 سنين. ابني عنده ورشة صغيرة ومحتاج حد يمسك له الحسابات. تعرف حسابات؟\"\nكريم كان محاسب 12 سنة.",o:[["يروح الورشة بكرة","job"],["يخاف ويقول هفكر","think"]]},
+hug:{e:"🫂",w:"الراوي",t:"قعدوا كده دقيقة طويلة. مراته وقفت على باب المطبخ وعينيها دمعت، ودخلت من غير كلام.\nبعد شوية كريم همس: \"أنا آسف.\" سلمى قالت: \"إحنا معاك.\"",o:[["يقولهم هدوّر على شغل مع بعض","together"],["يقولهم محتاج وقت لوحدي","alone"]]},
+ask:{e:"🔍",w:"سلمى",t:"\"من البدلة. كل يوم بترجع وهي مش مكرمشة، ومفيش ريحة شغل. وكمان ماما بتحط مصروف زيادة في جيبك من غير ما تقولك.\"\nكريم اتصدم إن بنته الصغيرة ملاحظة كل ده.",o:[["يعترف لمراته","confess"],["يضحك ويقول انتي شاطرة","hug"]]},
+silent:{e:"🍽️",w:"النهاية: الصمت",t:"كملوا كده أسبوع وراء أسبوع. كل واحد بيحمي التاني بالسكوت، والبيت بقى هادي زيادة عن اللزوم.\nفي يوم سلمى رسمت رسمة: أبوها لابس بدلة وبيبكي. وحطتها تحت مخدته.",end:"النهاية الهادية",o:[]},
+confess:{e:"💬",w:"النهاية: الاعتراف",t:"كريم قالهم: \"أنا اتسرحت من 3 شهور.\"\nمراته مسكت إيده: \"عارفين يا كريم. كنا مستنيينك انت اللي تقول.\"\nسلمى قالت: \"كله تمام دلوقتي؟\" وكريم لأول مرة من 3 شهور ضحك بجد.",end:"النهاية الصادقة",o:[]},
+job:{e:"💼",w:"النهاية: بداية جديدة",t:"الورشة كانت صغيرة والمرتب أقل من زمان، بس كريم رجع بيحس إنه بيعمل حاجة. أول يوم رجع البيت ولسه لابس البدلة، بس المرة دي كان بيضحك.\nسلمى قالتله: \"دي بدلة شغل بجد.\"",end:"النهاية المبشّرة",o:[]},
+think:{e:"⏳",w:"الراوي",t:"كريم أخد رقم الراجل وما اتصلش. الورقة فضلت في جيبه أسبوع.\nفي الآخر سلمى لقتها وهي بتجيب الغسيل، وكلمت الراجل بنفسها.",o:[["يزعل منها","angry"],["يشكرها ويروح","job"]]},
+together:{e:"🌅",w:"النهاية: إحنا مع بعض",t:"التلات قعدوا يكتبوا السيرة الذاتية على لاب توب قديم: مراته بتصحح، وسلمى بتختار الخط.\nبعد أسبوعين كريم جاله أول اتصال.",end:"النهاية الدافية",o:[]},
+alone:{e:"🚪",w:"النهاية: وقت لوحده",t:"كريم مشي ساعة طويلة. لما رجع لقى على باب الشقة ورقة بخط سلمى: \"بابا، العشا مستنيك. كله تمام.\"\nدخل، وقعد، وأكل معاهم.",end:"النهاية الحنينة",o:[]},
+angry:{e:"😤",w:"النهاية: زعل وصلح",t:"كريم زعق: \"ما تتدخليش!\" سلمى عيطت وقفلت على نفسها.\nبالليل كريم خبّط على بابها وقالها: \"آسف. شكراً إنك اتصلتي.\" وكلمه الراجل تاني تاني يوم.",end:"النهاية اللي فيها درس",o:[]}
+};
+const total=5;let seen=[],ends=JSON.parse(localStorage.getItem('kt_ends')||'[]');
+const c=document.getElementById('c'),p=document.getElementById('p');
+function go(k){seen.push(k);const n=S[k];p.style.width=Math.min(100,seen.length/5*100)+'%';
+let h=`<div class="scene">${n.e}</div><div class="who">${n.w}</div><div class="txt">${n.t}</div>`;
+if(n.end){if(!ends.includes(k)){ends.push(k);localStorage.setItem('kt_ends',JSON.stringify(ends))}
+h+=`<div class="end"><div class="badge">${n.end}</div><div class="trail">وصلت لـ ${ends.length} من 6 نهايات</div></div>
+<button class="main" onclick="share()">شارك القصة</button><button class="main" onclick="go2()">ابدأ من الأول</button>`}
+else n.o.forEach(o=>h+=`<button onclick="go('${o[1]}')">${o[0]}</button>`);
+c.innerHTML=h}
+function go2(){seen=[];go('start')}
+function share(){const u=location.href.split('#')[0],t='جربت قصة كله تمام التفاعلية، شوف هتوصل لنهاية إيه:';
+if(navigator.share)navigator.share({title:'كله تمام',text:t,url:u});else{navigator.clipboard.writeText(t+' '+u);alert('تم نسخ الرابط')}}
+go('start');
+</script></body></html>
